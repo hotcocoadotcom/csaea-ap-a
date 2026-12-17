@@ -6,5 +6,9 @@ public class ArrayListsTester {
         System.out.println(animals);
         ArrayLists.showIndex(animals);
         System.out.println(ArrayLists.findIndex(animals, "blobfish"));
+
+        ArrayLists.modifyAnimals(animals);
+
+        System.out.println(ArrayLists.longNames(animals));
     }
 } 

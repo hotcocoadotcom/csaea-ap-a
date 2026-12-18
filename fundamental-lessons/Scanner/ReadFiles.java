@@ -151,4 +151,47 @@ public class ReadFiles {
         s.close();
         return names;
     }
-;}
+
+    public static double recieptTotal(String filename) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+
+        double total = 0;
+
+        while(s.hasNext()) {
+            String item = s.next();
+            double price = s.nextDouble();
+            int amount = s.nextInt();
+
+            double cost = price * amount;
+            total += cost;
+            System.out.println(item + ": " + cost);
+        }
+
+        s.close();
+
+        System.out.println(total);
+        return total;
+    }
+
+    public static ArrayList<String> deadParts(String filename, String givenCat) throws IOException {
+        Scanner s = new Scanner(new File(filename));
+
+        ArrayList<String> deadCategory = new ArrayList<>();
+
+        while(s.hasNext()) {
+            String item = s.next();
+            String cat = s.next();
+            boolean working = s.nextBoolean();
+
+            System.out.println(item + " [" + cat + "] " + (working ? "OK" : "DEAD"));
+
+            if (cat.equals(givenCat) && !working) {
+                deadCategory.add(item);
+            }
+        }
+
+        s.close();
+        System.out.println(deadCategory);
+        return deadCategory;
+    }
+}

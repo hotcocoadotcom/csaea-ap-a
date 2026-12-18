@@ -14,6 +14,10 @@ public class ReadFilesTester {
         ArrayList<Integer> scores = ReadFiles.readScores("grades.txt");
 
         System.out.println(ReadFiles.average(scores));
+
+        ReadFiles.recieptTotal("microcenter_reciept.txt");
+
+        ReadFiles.deadParts("bench_test.txt", "motor");
     }
 }
 
